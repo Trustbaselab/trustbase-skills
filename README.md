@@ -225,3 +225,27 @@ https://trustbaselab.com/mcp
 ---
 
 *Based on the ideas of published books; sources are noted inside each skill. We do not reproduce or translate excerpts of the originals. This repository does not provide investment, legal, or customs-declaration advice.*
+
+
+## Spec: Verifiable Data
+
+Beyond skills, this repo hosts the **Verifiable Data Specification (VDS)** — the minimal
+structure that makes a data record independently verifiable rather than merely trusted.
+
+**[spec/verifiable-data/](spec/verifiable-data/)**
+
+- Three-layer record model: public (display) / sourced (provenance) / vidence (proof)
+- Five confidence grades A–E, with A requiring a verbatim quote AND a frozen snapshot
+- A1/A2 dual-track for first-hand vs secondary sources
+- Recomputation recipe so anyone can verify a hash offline
+
+Ships with a working validator:
+
+`ash
+python3 spec/verifiable-data/validate.py your-data.json
+`
+
+Reference implementation: 36,352 industry records at [trustbaselab.com/mcp](https://trustbaselab.com/mcp).
+
+---
+
