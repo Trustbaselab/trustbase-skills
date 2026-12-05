@@ -1,0 +1,77 @@
+{
+  "meta": { "note": "VDS v0.1 测试样例，故意混入违规记录" },
+  "records": [
+    {
+      "id": "rcb-cn-001",
+      "fact": "某企业年产再生炭黑 5 万吨",
+      "confidence": "A",
+      "source_url": "https://example.gov.cn/notice/2026-01.html",
+      "quote": "该项目建成后年产再生炭黑 5 万吨。",
+      "source_name": "XX省生态环境厅",
+      "retrieved_at": "2026-12-05T20:11:24+08:00",
+      "snapshot": {
+        "sha256": "b5cf62426f9a8b314b7c27e8ecb627e2b6763800a56f1de56e15988bc6beee64",
+        "url": "https://cdn.example.com/snapshots/b5.gz",
+        "captured_at": "2026-12-05T20:11:24+08:00"
+      }
+    },
+    {
+      "id": "cbam-001",
+      "fact": "CBAM 过渡期 2023-10-01 至 2025-12-31",
+      "confidence": "A",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0956",
+      "quote": "The transitional period shall apply until 31 December 2025.",
+      "source_name": "European Commission",
+      "retrieved_at": "2026-12-05T20:11:24+08:00",
+      "snapshot": {
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "url": "https://cdn.example.com/snapshots/ff.gz",
+        "captured_at": "2026-12-05T20:11:24+08:00"
+      }
+    },
+    {
+      "id": "bad-001",
+      "fact": "这条 A 级记录缺 quote 和 snapshot",
+      "confidence": "A",
+      "source_url": "https://example.com/x",
+      "source_name": "某来源",
+      "retrieved_at": "2026-12-05T20:11:24+08:00"
+    },
+    {
+      "id": "bad-002",
+      "fact": "这条没有 source_url 但是 B 级",
+      "confidence": "B",
+      "source_name": "某来源",
+      "retrieved_at": "2026-12-05T20:11:24+08:00"
+    },
+    {
+      "id": "bad-003",
+      "fact": "置信度写错了",
+      "confidence": "X",
+      "source_name": "某来源",
+      "retrieved_at": "2026-12-05T20:11:24+08:00"
+    },
+    {
+      "id": "bad-004",
+      "fact": "sha256 格式不对",
+      "confidence": "A",
+      "source_url": "https://example.com/y",
+      "quote": "some text",
+      "source_name": "某来源",
+      "retrieved_at": "2026-12-05T20:11:24+08:00",
+      "snapshot": {
+        "sha256": "NOT-A-VALID-HASH",
+        "url": "https://cdn.example.com/y.gz",
+        "captured_at": "2026-12-05T20:11:24+08:00"
+      }
+    },
+    {
+      "id": "ok-002",
+      "fact": "C 级交叉推断，允许无 quote",
+      "confidence": "C",
+      "source_url": "https://example.com/z",
+      "source_name": "多来源交叉",
+      "retrieved_at": "2026-12-05T20:11:24+08:00"
+    }
+  ]
+}
