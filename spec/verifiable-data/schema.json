@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trustbaselab.com/spec/verifiable-data/v0.1/schema.json",
+  "title": "Verifiable Data Specification v0.1",
+  "description": "The minimum sufficient structure for a data record that can be independently verified.",
+  "type": "object",
+  "required": ["id", "fact", "confidence", "source_name", "retrieved_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier. Never reused across records."
+    },
+    "fact": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The fact itself, stated in one sentence."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D", "E"],
+      "description": "A=primary authority, B=reliable secondary, C=cross-inferred, D=industry convention, E=unverified."
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Original source address. Required for A and B."
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Verbatim excerpt from the source. Required for A. Must not be paraphrased, summarized, or translated."
+    },
+    "quote_translated": {
+      "type": "string",
+      "description": "Optional translation of the verbatim quote. Never replaces the original quote."
+    },
+    "source_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the issuing institution or publisher."
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp with timezone."
+    },
+    "snapshot": {
+      "type": "object",
+      "description": "Frozen copy of the source content. Required for A.",
+      "required": ["sha256", "url", "captured_at"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hex SHA-256 of the captured content."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Address where the frozen snapshot is stored."
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verified": {
+      "type": "object",
+      "description": "Optional human review record.",
+      "properties": {
+        "by": {
+          "type": "string",
+          "enum": ["human", "model", "hybrid"]
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "confidence": { "const": "A" } },
+        "required": ["confidence"]
+      },
+      "then": {
+        "required": ["source_url", "quote", "snapshot"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "confidence": { "const": "B" } },
+        "required": ["confidence"]
+      },
+      "then": {
+        "required": ["source_url"]
+      }
+    }
+  ],
+  "additionalProperties": true
+}
