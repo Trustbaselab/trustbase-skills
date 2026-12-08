@@ -227,25 +227,36 @@ https://trustbaselab.com/mcp
 *Based on the ideas of published books; sources are noted inside each skill. We do not reproduce or translate excerpts of the originals. This repository does not provide investment, legal, or customs-declaration advice.*
 
 
-## Spec: Verifiable Data
+## Spec: Verifiable Data (VDS v1.0)
 
 Beyond skills, this repo hosts the **Verifiable Data Specification (VDS)** — the minimal
-structure that makes a data record independently verifiable rather than merely trusted.
+structure that makes a data record independently verifiable rather than merely trusted,
+plus the assertion layer that lets an agent verify a *claim* rather than just fetch data.
 
-**[spec/verifiable-data/](spec/verifiable-data/)**
+**[spec/verifiable-data/](spec/verifiable-data/)** ｜ **[规范页面](https://trustbaselab.com/spec/verifiable-data/)**
 
-- Three-layer record model: public (display) / sourced (provenance) / vidence (proof)
+**Core (v0.1)**
+- Three-layer record model: public (display) / sourced (provenance) / evidence (proof)
 - Five confidence grades A–E, with A requiring a verbatim quote AND a frozen snapshot
 - A1/A2 dual-track for first-hand vs secondary sources
-- Recomputation recipe so anyone can verify a hash offline
+- Recomputation recipe (`hash_recipe`) so anyone can verify a hash offline
+
+**Added in v1.0**
+- `assertion_kind` — separates "the source says" from "we computed"
+- Accountable assertion five-tuple: subject / attribute / value+unit / period / backing
+- Machine-verifiable citations: `GET /citations/{id}.json`, three-step verification
+- `verify` primitive: `supported` / `refuted` / `unknown` (unknown is first-class)
+- Three-axis versioning, terminology alignment, self-declaration requirement
+- Honest self-audit: [SELF-AUDIT.md](spec/verifiable-data/SELF-AUDIT.md)
+- Third-party checklist: [CHECKLIST.md](spec/verifiable-data/CHECKLIST.md)
 
 Ships with a working validator:
 
-`ash
+```bash
 python3 spec/verifiable-data/validate.py your-data.json
-`
+```
 
-Reference implementation: 36,352 industry records at [trustbaselab.com/mcp](https://trustbaselab.com/mcp).
+Reference implementation: 36,932 industry records at [trustbaselab.com/mcp](https://trustbaselab.com/mcp).
 
 ---
 
