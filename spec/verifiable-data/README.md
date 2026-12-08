@@ -4,6 +4,9 @@
 
 一个三层结构，五级置信度，一套可复算的哈希，一个可判定的断言层。
 
+
+**DOI：[10.5281/zenodo.24977505](https://doi.org/10.5281/zenodo.24977505)** ｜ **Zenodo 记录**：[https://zenodo.org/records/24977505](https://zenodo.org/records/24977505) ｜ **规范页面**：[trustbaselab.com/spec/verifiable-data/](https://trustbaselab.com/spec/verifiable-data/)
+
 ---
 
 ## 一、这个规范解决什么问题
